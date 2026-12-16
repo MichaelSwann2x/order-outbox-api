@@ -1,0 +1,19 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+COPY Directory.Build.props ./
+COPY src/OrderOutbox.Core/OrderOutbox.Core.csproj src/OrderOutbox.Core/
+COPY src/OrderOutbox.Infrastructure/OrderOutbox.Infrastructure.csproj src/OrderOutbox.Infrastructure/
+COPY src/OrderOutbox.Worker/OrderOutbox.Worker.csproj src/OrderOutbox.Worker/
+RUN dotnet restore src/OrderOutbox.Worker/OrderOutbox.Worker.csproj
+
+COPY src/OrderOutbox.Core/ src/OrderOutbox.Core/
+COPY src/OrderOutbox.Infrastructure/ src/OrderOutbox.Infrastructure/
+COPY src/OrderOutbox.Worker/ src/OrderOutbox.Worker/
+RUN dotnet publish src/OrderOutbox.Worker/OrderOutbox.Worker.csproj -c Release -o /app/publish --no-restore /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/runtime:8.0 AS runtime
+WORKDIR /app
+COPY --from=build /app/publish .
+USER $APP_UID
+ENTRYPOINT ["dotnet", "OrderOutbox.Worker.dll"]

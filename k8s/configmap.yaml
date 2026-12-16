@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: order-outbox-config
+  namespace: order-outbox
+data:
+  ASPNETCORE_URLS: "http://+:8080"
+  Redis__Connection: "redis:6379"
+  RabbitMq__Host: "rabbitmq"
+  RabbitMq__Port: "5672"
+  RabbitMq__UserName: "orderuser"
+  RabbitMq__Exchange: "orders.events"
+  Outbox__BatchSize: "20"
+  Outbox__MaxAttempts: "5"
+  Outbox__PollIntervalSeconds: "2"
+  Database__MaxInitAttempts: "20"
+  Database__InitRetryDelaySeconds: "3"
+  Otlp__Endpoint: ""

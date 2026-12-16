@@ -1,0 +1,60 @@
+@host = http://localhost:5080
+
+### Liveness
+GET {{host}}/health/live
+
+### Readiness
+GET {{host}}/health/ready
+
+### Create a product
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Mechanical keyboard",
+  "sku": "KB-001",
+  "description": "87 key, brown switches",
+  "price": 79.5,
+  "stock": 25
+}
+
+### List products
+GET {{host}}/api/products?page=1&pageSize=20
+
+### Get one product
+GET {{host}}/api/products/1
+
+### Update a product
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Mechanical keyboard",
+  "sku": "KB-001",
+  "description": "87 key, brown switches, UK layout",
+  "price": 84.0,
+  "stock": 20
+}
+
+### Delete a product
+DELETE {{host}}/api/products/1
+
+### Create an order
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Ada Lovelace",
+  "items": [
+    { "productId": 1, "quantity": 2 }
+  ]
+}
+
+### List orders
+GET {{host}}/api/orders?page=1&pageSize=20
+
+### Get one order
+GET {{host}}/api/orders/1
+
+### Prometheus metrics
+GET {{host}}/metrics
